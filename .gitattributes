@@ -1,7 +1,10 @@
-# keep golden fixtures byte-exact on every platform; autocrlf must never
-# rewrite session files whose format is under test
-testdata/** -text
+# In gitattributes the LAST matching pattern wins, so the fixture rule must
+# come after the general text rules or *.md would reclaim markdown fixtures.
 *.go text eol=lf
 go.mod text eol=lf
 go.sum text eol=lf
 *.md text
+
+# keep golden fixtures byte-exact on every platform; autocrlf must never
+# rewrite session files whose format is under test
+testdata/** -text
