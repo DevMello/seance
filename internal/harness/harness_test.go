@@ -8,11 +8,24 @@ import (
 func fixtureSet(t *testing.T) *Set {
 	t.Helper()
 	set, err := DefaultSet(map[string]string{
-		"claude":  "../../testdata/stores/claude",
-		"codex":   "../../testdata/stores/codex",
-		"pi":      "../../testdata/stores/pi",
-		"gemini":  "../../testdata/stores/gemini",
-		"copilot": "../../testdata/stores/copilot",
+		"claude":    "../../testdata/stores/claude",
+		"codex":     "../../testdata/stores/codex",
+		"pi":        "../../testdata/stores/pi",
+		"gemini":    "../../testdata/stores/gemini",
+		"copilot":   "../../testdata/stores/copilot",
+		"vscode":    "../../testdata/stores/vscode",
+		"cline":     "../../testdata/stores/cline",
+		"roo":       "../../testdata/stores/roo",
+		"kilo":      "../../testdata/stores/kilo",
+		"continue":  "../../testdata/stores/continue",
+		"opencode":  "../../testdata/stores/opencode",
+		"goose":     "../../testdata/stores/goose",
+		"qwen":      "../../testdata/stores/qwen",
+		"factory":   "../../testdata/stores/factory",
+		"openhands": "../../testdata/stores/openhands",
+		"kimi":      "../../testdata/stores/kimi",
+		"gptme":     "../../testdata/stores/gptme",
+		"aider":     "../../testdata/stores/aider",
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -30,7 +43,11 @@ func TestScanAllFixtures(t *testing.T) {
 	for _, s := range sessions {
 		counts[s.Harness]++
 	}
-	want := map[string]int{"claude": 1, "codex": 1, "pi": 1, "gemini": 2, "copilot": 2}
+	want := map[string]int{
+		"claude": 1, "codex": 1, "pi": 1, "gemini": 2, "copilot": 2, "vscode": 2,
+		"cline": 2, "roo": 1, "kilo": 1, "continue": 2, "opencode": 1, "goose": 1,
+		"qwen": 2, "factory": 1, "openhands": 1, "kimi": 1, "gptme": 1, "aider": 2,
+	}
 	for h, n := range want {
 		if counts[h] != n {
 			t.Errorf("%s: got %d sessions, want %d", h, counts[h], n)
