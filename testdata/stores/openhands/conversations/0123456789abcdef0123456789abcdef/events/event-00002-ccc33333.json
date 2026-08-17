@@ -1,0 +1,7 @@
+{
+  "kind": "MessageEvent",
+  "id": "ccc33333",
+  "timestamp": "2026-06-01T08:00:30.000000Z",
+  "source": "agent",
+  "llm_message": { "role": "assistant", "content": [ { "type": "text", "text": "It is a Go TUI that transplants agent sessions between harnesses." } ] }
+}

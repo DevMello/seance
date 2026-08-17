@@ -1,0 +1,2 @@
+{"uuid":"a1","parentUuid":null,"sessionId":"9b8c7d6e-4321-4fed-8cba-0987654321fe","timestamp":"2026-06-15T08:00:00.000Z","type":"user","cwd":"D:\\Projects\\demo","message":{"role":"user","parts":[{"text":"archived question"}]}}
+{"uuid":"a2","parentUuid":"a1","sessionId":"9b8c7d6e-4321-4fed-8cba-0987654321fe","timestamp":"2026-06-15T08:00:20.000Z","type":"assistant","model":"qwen3-coder","message":{"role":"model","parts":[{"text":"archived answer"}]}}

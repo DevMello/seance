@@ -1,0 +1,7 @@
+{
+  "kind": "MessageEvent",
+  "id": "aaa11111",
+  "timestamp": "2026-06-01T08:00:00.000000Z",
+  "source": "user",
+  "llm_message": { "role": "user", "content": [ { "type": "text", "text": "summarize this repo" } ] }
+}

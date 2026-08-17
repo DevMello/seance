@@ -1,0 +1,5 @@
+{"uuid":"u1","parentUuid":null,"sessionId":"6c2e4b1a-1234-4abc-9def-567890abcdef","timestamp":"2026-07-01T10:00:00.000Z","type":"user","cwd":"D:\\Projects\\demo","version":"0.2.0","gitBranch":"main","message":{"role":"user","parts":[{"text":"rename the helper"}]}}
+{"uuid":"u2","parentUuid":"u1","sessionId":"6c2e4b1a-1234-4abc-9def-567890abcdef","timestamp":"2026-07-01T10:00:30.000Z","type":"assistant","cwd":"D:\\Projects\\demo","model":"qwen3-coder","message":{"role":"model","parts":[{"thought":true,"text":"user wants a rename"},{"text":"Renaming util() to helper() everywhere."},{"functionCall":{"name":"edit","args":{"file":"u.go"}}}]}}
+{"uuid":"u3","parentUuid":"u2","sessionId":"6c2e4b1a-1234-4abc-9def-567890abcdef","timestamp":"2026-07-01T10:00:35.000Z","type":"tool_result","message":{"role":"user","parts":[{"functionResponse":{"name":"edit","response":{"ok":true}}}]}}
+{"uuid":"u4","parentUuid":"u3","sessionId":"6c2e4b1a-1234-4abc-9def-567890abcdef","timestamp":"2026-07-01T10:01:00.000Z","type":"user","subtype":"custom_title","message":{"role":"user","parts":[{"text":"Rename helper function"}]}}
+corrupt line that is not json

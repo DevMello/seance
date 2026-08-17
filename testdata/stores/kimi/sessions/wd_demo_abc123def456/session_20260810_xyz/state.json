@@ -1,0 +1,9 @@
+{
+  "createdAt": "2026-08-10T12:00:00.000Z",
+  "updatedAt": "2026-08-10T12:30:00.000Z",
+  "title": "port the scraper",
+  "isCustomTitle": false,
+  "lastPrompt": "port the scraper to httpx",
+  "agents": { "main": { "homedir": "agents/main", "type": "main", "parentAgentId": null } },
+  "custom": {}
+}

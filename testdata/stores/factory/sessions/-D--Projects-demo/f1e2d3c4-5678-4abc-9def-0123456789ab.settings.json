@@ -1,0 +1,6 @@
+{
+  "model": "claude-opus-4",
+  "reasoningEffort": "medium",
+  "autonomyMode": "auto",
+  "tokenUsage": { "inputTokens": 900, "outputTokens": 210, "cacheCreationTokens": 0, "cacheReadTokens": 0, "thinkingTokens": 40 }
+}
