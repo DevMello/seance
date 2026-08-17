@@ -1,0 +1,64 @@
+// Package scanutil holds small helpers shared by the harness parsers.
+package scanutil
+
+import (
+	"bufio"
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"io"
+	"strings"
+	"unicode/utf8"
+
+	"github.com/DevMello/seance-tui/internal/model"
+)
+
+// NewScanner returns a line scanner sized for session files, whose single
+// JSON lines can run to several megabytes of tool output.
+func NewScanner(r io.Reader) *bufio.Scanner {
+	sc := bufio.NewScanner(r)
+	sc.Buffer(make([]byte, 64*1024), 32*1024*1024)
+	return sc
+}
+
+// Truncate shortens s to at most n runes, appending an ellipsis when cut, and
+// collapses newlines so the result is safe for one-line display.
+func Truncate(s string, n int) string {
+	s = strings.Join(strings.Fields(s), " ")
+	if utf8.RuneCountInString(s) <= n {
+		return s
+	}
+	runes := []rune(s)
+	return string(runes[:n-1]) + "…"
+}
+
+// TruncateRaw shortens s to at most n runes preserving layout.
+func TruncateRaw(s string, n int) string {
+	if utf8.RuneCountInString(s) <= n {
+		return s
+	}
+	runes := []rune(s)
+	return string(runes[:n]) + "\n[truncated by seance]"
+}
+
+// CompactJSON renders raw JSON one-line, truncated to n runes.
+func CompactJSON(raw json.RawMessage, n int) string {
+	if len(raw) == 0 {
+		return ""
+	}
+	var buf bytes.Buffer
+	if err := json.Compact(&buf, raw); err != nil {
+		return Truncate(string(raw), n)
+	}
+	return Truncate(buf.String(), n)
+}
+
+// FoldTool renders a tool message as text for targets that have no native
+// tool representation. Tool output is capped so transplants stay small.
+func FoldTool(m model.Message) string {
+	name := m.Tool
+	if name == "" {
+		name = "tool output"
+	}
+	return fmt.Sprintf("[%s] %s", name, TruncateRaw(m.Text, 2000))
+}
