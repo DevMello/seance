@@ -156,3 +156,94 @@ transplant. Refuted-with-evidence: flag-after-positional parsing (works), claude
 munge casing on NTFS (case-insensitive path resolution), among others.
 
 Scratch clone and all gate artifacts deleted after this run.
+
+---
+
+# VERIFICATION — v0.2.0 harness sweep
+
+Gate run 2026-08-17 on Windows 11, Go 1.25.6, commit `5a23b62` (+ `a10173b`
+gitattributes fix). Method: fresh `git clone` to a scratch directory, every
+SPEC.md v0.2.0 definition-of-done item executed, actual outputs recorded.
+
+## Build, vet, test (fresh clone)
+
+```
+git clone D:\Projects\oss\seance-tui <scratch>\gate-clone-v02   -> done.
+go build -o seance.exe ./cmd/seance   -> exit 0
+go vet ./...                          -> exit 0
+go test ./...                         -> all 20 test packages ok
+```
+
+## DoD: real-machine scan includes vscode
+
+```
+seance list --json  ->  claude: 48, copilot: 19, gemini: 9, vscode: 46
+```
+
+The 46 vscode sessions are real VS Code Copilot Chat transcripts (out of ~100
+files on disk; zero-request shells are correctly skipped). Titles, cwds, and
+models (`copilot/gpt-5`, `copilot/grok-code-fast-1`, ...) match the real data.
+
+## DoD: fixture listing for all 18 harnesses
+
+With `--store <h>=testdata/stores/<h>` for every harness:
+
+```
+aider: 2  claude: 1  cline: 2  codex: 1  continue: 2  copilot: 2
+factory: 1  gemini: 2  goose: 1  gptme: 1  kilo: 1  kimi: 1
+opencode: 1  openhands: 1  pi: 1  qwen: 2  roo: 1  vscode: 2   TOTAL: 25
+```
+
+`seance show` rendered the fixture transcript for every new source (observed
+OK for vscode, cline task + cline SDK id, roo, kilo, continue, opencode,
+goose, qwen, factory, openhands, kimi, gptme, aider).
+
+## DoD: transplant from a new source
+
+```
+seance port vscode:7d3f2a10 --to claude --store vscode=<fixtures> --store claude=<scratch>
+  -> wrote projects\d--Projects-demo\0918fc9e-d901-4749-b49c-bb7996f80f54.jsonl
+seance list --store claude=<scratch>
+  -> claude  [seance] Add college search feature  msgs=6  cwd=d:\Projects\demo
+```
+
+Round-trips through seance's own claude parser (correct munged dir, fresh
+uuid, provenance title). An earlier equivalent check ported roo -> claude with
+the same result.
+
+## DoD: graceful failure
+
+| Case | Observed | Exit |
+|---|---|---|
+| `show vscode:ffffffff` | `no vscode session matches id "ffffffff" …` | 1 |
+| `show mystery:abc` | `unknown harness "mystery" (known: … 18 names …)` | 1 |
+| aider pointed at a non-aider dir | 0 sessions, no error | 0 |
+| corrupt fixtures (bad JSON in vscode/continue/qwen, sessions.db placeholder in goose, `_index.json` in roo, ActionEvent in openhands, test- dir in gptme) | skipped, asserted by the package tests | — |
+
+Note: exit codes were first observed as 0 because the check piped seance into
+`Select-Object -First 1`, which terminates the upstream process early —
+re-measured without the pipe.
+
+## DoD: TUI
+
+ConPTY driver (120x40, keystrokes `j j ⏎ esc c esc / vscode esc q`) against
+the gate clone binary and the machine's real stores:
+
+```
+PASS: session list header   PASS: vscode rows listed   PASS: claude rows listed
+PASS: preview opened        PASS: native resume entry
+driver exit: 0
+```
+
+## Honesty notes
+
+- vscode is live-verified against real local data. The other new sources are
+  source-verified (vendor repos, or SpecStory's production parser for
+  Factory) and fixture round-tripped — none of their binaries exist on this
+  machine to resume against.
+- opencode/goose/kilo readers see only the pre-SQLite-migration generations;
+  current-generation sessions of those tools do not appear, by design.
+- aider's reader is scoped to the directory seance runs in (or `--store
+  aider=<repo>`) because aider has no central store.
+
+Scratch clone and gate artifacts deleted after this run.
