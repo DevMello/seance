@@ -1,0 +1,7 @@
+# keep golden fixtures byte-exact on every platform; autocrlf must never
+# rewrite session files whose format is under test
+testdata/** -text
+*.go text eol=lf
+go.mod text eol=lf
+go.sum text eol=lf
+*.md text
