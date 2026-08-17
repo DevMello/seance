@@ -1,0 +1,9 @@
+{
+  "id": "ses_zzz001",
+  "projectID": "proj1",
+  "slug": "wire-up-config",
+  "directory": "D:/Projects/demo",
+  "title": "Wire up config loader",
+  "version": "1.1.0",
+  "time": { "created": 1755200000000, "updated": 1755200300000 }
+}

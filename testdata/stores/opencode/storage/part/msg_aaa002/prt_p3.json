@@ -1,0 +1,9 @@
+{
+  "id": "prt_p3",
+  "sessionID": "ses_zzz001",
+  "messageID": "msg_aaa002",
+  "type": "tool",
+  "callID": "call_1",
+  "tool": "bash",
+  "state": { "status": "completed", "input": { "command": "go test ./..." }, "output": "ok", "title": "go test" }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "prt_p2",
+  "sessionID": "ses_zzz001",
+  "messageID": "msg_aaa002",
+  "type": "text",
+  "text": "Reading .env via godotenv at startup."
+}

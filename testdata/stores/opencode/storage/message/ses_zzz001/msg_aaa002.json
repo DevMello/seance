@@ -1,0 +1,11 @@
+{
+  "id": "msg_aaa002",
+  "sessionID": "ses_zzz001",
+  "role": "assistant",
+  "time": { "created": 1755200060000, "completed": 1755200070000 },
+  "parentID": "msg_aaa001",
+  "modelID": "claude-opus-4",
+  "providerID": "anthropic",
+  "cost": 0.01,
+  "tokens": { "input": 100, "output": 40, "reasoning": 0, "cache": { "read": 0, "write": 0 } }
+}

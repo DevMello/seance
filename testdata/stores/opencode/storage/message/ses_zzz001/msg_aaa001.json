@@ -1,0 +1,8 @@
+{
+  "id": "msg_aaa001",
+  "sessionID": "ses_zzz001",
+  "role": "user",
+  "time": { "created": 1755200000000 },
+  "agent": "build",
+  "model": { "providerID": "anthropic", "modelID": "claude-opus-4" }
+}

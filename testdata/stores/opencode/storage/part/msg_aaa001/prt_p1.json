@@ -1,0 +1,7 @@
+{
+  "id": "prt_p1",
+  "sessionID": "ses_zzz001",
+  "messageID": "msg_aaa001",
+  "type": "text",
+  "text": "load config from env"
+}
