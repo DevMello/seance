@@ -1,0 +1,13 @@
+# binaries
+seance
+seance.exe
+dist/
+
+# test/scratch artifacts
+*.test
+*.out
+coverage.*
+
+# editor
+.vscode/
+.idea/
