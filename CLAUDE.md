@@ -8,7 +8,8 @@ gptme, aider — previews transcripts, and continues any session in another
 harness by writing the target's **native** session file into its own store
 (targets: claude, codex, pi) so the target's own `--resume` picks it up.
 Skipped harnesses (Cursor, Windsurf, Antigravity, ...) are skipped for
-documented reasons — see README and format-notes.md before re-litigating one.
+documented reasons — ROADMAP.md tracks every unsupported tool with its status
+and unblock condition; read it and format-notes.md before re-litigating one.
 
 ## Read the memory first
 

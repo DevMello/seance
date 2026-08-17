@@ -78,6 +78,10 @@ The OpenCode, Goose, and Kilo entries above read the plain-file generations thos
 tools shipped before migrating to SQLite — old sessions stay browsable even though
 each vendor's current format is out of reach.
 
+Every unsupported tool is tracked in [ROADMAP.md](ROADMAP.md) with a status
+(`needs-verification`, `blocked: sqlite/encrypted/cloud`, `watchlist`) and the
+concrete condition that would unblock it.
+
 ## Install
 
 Requires Go 1.25+.

@@ -1,7 +1,9 @@
 # Pending / candidate next work
 
 Nothing here is committed scope — SPEC v0.1.0 + the v0.2.0 addendum are done.
-Ordered by value.
+Ordered by value. The public, exhaustive version of this list is ROADMAP.md at
+the repo root (every unsupported harness with status + unblock condition);
+keep the two in sync when either changes.
 
 1. **Roo Code as transplant target** — write tasks/<uuidv7>/{history_item.json,
    api_conversation_history.json, ui_messages.json}; Roo's TaskHistoryStore
