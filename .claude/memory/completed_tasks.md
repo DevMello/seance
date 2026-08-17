@@ -18,6 +18,11 @@
   Windsurf, Antigravity (locally confirmed encrypted), Crush, Amp, Amazon Q,
   Zed, Warp, OpenClaw, Grok, Rovo, Junie, Kiro IDE, Trae, long tail.
 - Transplant from new sources verified (roo fixture → claude store).
+- v0.2.0 fresh-clone gate rerun and recorded in VERIFICATION.md (build/vet/
+  test, 18-store fixture listing, show per source, vscode→claude round-trip,
+  failure battery, ConPTY TUI walk).
+- ROADMAP.md: every unsupported IDE/harness/tool marked with status and
+  unblock condition; README/CLAUDE.md/pending_tasks cross-referenced.
 
 ## 2026-08-16 — v0.1.0 (commits 0808e54..72ef4c5)
 

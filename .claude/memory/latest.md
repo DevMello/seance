@@ -32,6 +32,15 @@ verification. Local only — never pushed, no remote configured.
 - v0.2.0 sweep: 12 new source packages, taskdir shared parser,
   scanutil.PathFromFileURI, registry wiring with per-GOOS store roots
   (goose/gptme), README support matrix + skip list, SPEC v0.2.0 addendum.
+- ROADMAP.md added (commit 63b06b5): every unsupported harness marked with a
+  status (needs-verification / blocked: sqlite|encrypted|cloud / watchlist)
+  and its unblock condition, plus future targets and engine work. Keep it in
+  sync with pending_tasks.md.
+- Session lessons recorded: gitattributes last-match-wins reclaimed markdown
+  fixtures (*.md text after testdata/** -text — fixed, rule now last);
+  PowerShell `| Select-Object -First N` kills the upstream's exit code
+  (re-measure unpiped); conflicting research reports on a closed format
+  (Grok, Antigravity CLI) = skip signal, wait for local data.
 
 ## Next priorities (see pending_tasks.md for the full list)
 
