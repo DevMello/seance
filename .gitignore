@@ -1,6 +1,6 @@
-# binaries
-seance
-seance.exe
+# binaries (root-anchored: a bare "seance" would ignore cmd/seance/)
+/seance
+/seance.exe
 dist/
 
 # test/scratch artifacts
