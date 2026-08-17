@@ -1,0 +1,5 @@
+{"sessionId":"aaaa1111-2222-4333-8444-555566667777","projectHash":"dfdaa6345d711ad2055f469fa59bf0197ddcab581e9d7935a2989043f4fc11ee","startTime":"2026-08-10T09:00:00.000Z","lastUpdated":"2026-08-10T09:00:00.000Z","kind":"main"}
+{"id":"m1","timestamp":"2026-08-10T09:00:01.000Z","type":"user","content":[{"text":"Summarize the readme"}]}
+{"id":"m2","timestamp":"2026-08-10T09:00:03.000Z","type":"gemini","content":"The readme describes a build tool.","thoughts":[{"subject":"Reading","description":"scanning file"}],"tokens":{"input":100,"output":12,"cached":0,"thoughts":20,"tool":0,"total":132},"model":"gemini-3-flash-preview"}
+{"id":"m2","timestamp":"2026-08-10T09:00:04.000Z","type":"gemini","content":"The readme describes a build tool.","thoughts":[{"subject":"Reading","description":"scanning file"}],"tokens":{"input":100,"output":12,"cached":0,"thoughts":20,"tool":0,"total":132},"model":"gemini-3-flash-preview","toolCalls":[{"id":"read_file_1","name":"read_file","args":{"path":"README.md"},"result":[{"functionResponse":{"id":"read_file_1","name":"read_file"}}]}]}
+{"$set":{"lastUpdated":"2026-08-10T09:00:05.000Z"}}

@@ -1,0 +1,21 @@
+{
+  "sessionId": "ee23862f-087a-4a5b-8fbd-95d0fac4f413",
+  "projectHash": "297828e3aa55bb66cc77dd88ee99ff00112233445566778899aabbccddeeff00",
+  "startTime": "2025-09-12T02:59:01.965Z",
+  "lastUpdated": "2025-09-12T03:05:00.000Z",
+  "messages": [
+    {
+      "id": "77c2f2b1-0001-4000-8000-000000000001",
+      "timestamp": "2025-09-12T02:59:05.000Z",
+      "type": "user",
+      "content": "What does the deploy script do?"
+    },
+    {
+      "id": "77c2f2b1-0001-4000-8000-000000000002",
+      "timestamp": "2025-09-12T02:59:09.000Z",
+      "type": "gemini",
+      "content": "It builds the site and pushes the dist folder to the gh-pages branch.",
+      "model": "gemini-2.5-pro"
+    }
+  ]
+}

@@ -158,11 +158,7 @@ func (h *Harness) parseLegacy(path string, withMsgs bool) (*parsed, error) {
 	p := &parsed{Session: model.Session{Harness: Name, ID: c.SessionID, Path: path}}
 	p.Session.CreatedAt, _ = time.Parse(time.RFC3339, c.StartTime)
 	p.Session.UpdatedAt, _ = time.Parse(time.RFC3339, c.LastUpdated)
-	var firstUser string
-	for i := range c.Messages {
-		h.extract(p, withMsgs, &c.Messages[i], &firstUser)
-	}
-	p.Session.Title = scanutil.Truncate(firstUser, 80)
+	h.finish(p, c.Messages, withMsgs)
 	return p, nil
 }
 
@@ -174,9 +170,9 @@ func (h *Harness) parseCurrent(path string, withMsgs bool) (*parsed, error) {
 	defer f.Close()
 
 	var p *parsed
-	var firstUser string
-	// current-generation assistant records are re-emitted with the same id
-	// once tool calls resolve; keep the last version of each id
+	var records []chatRecord
+	// current-generation model records are re-emitted with the same id once
+	// tool calls resolve; the last emission of an id wins, in place
 	seen := map[string]int{}
 
 	sc := scanutil.NewScanner(f)
@@ -208,46 +204,44 @@ func (h *Harness) parseCurrent(path string, withMsgs bool) (*parsed, error) {
 			continue
 		}
 		if r.ID != "" {
-			if idx, dup := seen[r.ID]; dup && withMsgs {
-				// replace the earlier emission in place
-				p.Msgs = p.Msgs[:idx]
+			if idx, dup := seen[r.ID]; dup {
+				records[idx] = r
+				continue
 			}
-			if _, dup := seen[r.ID]; dup {
-				p.Session.NumMsgs = recount(p.Msgs)
-			}
-			seen[r.ID] = len(p.Msgs)
+			seen[r.ID] = len(records)
 		}
-		h.extract(p, withMsgs, &r, &firstUser)
+		records = append(records, r)
 	}
 	if p == nil {
 		return nil, nil
 	}
-	p.Session.Title = scanutil.Truncate(firstUser, 80)
+	h.finish(p, records, withMsgs)
 	return p, nil
 }
 
-func recount(msgs []model.Message) int {
-	n := 0
+// finish extracts messages from deduplicated records and derives counts,
+// title, and last-activity time.
+func (h *Harness) finish(p *parsed, records []chatRecord, withMsgs bool) {
+	var msgs []model.Message
+	var firstUser string
+	for i := range records {
+		h.extract(p, &msgs, &records[i], &firstUser)
+	}
 	for _, m := range msgs {
-		if m.Role == model.RoleUser || m.Role == model.RoleAssistant {
-			n++
-		}
-	}
-	return n
-}
-
-func (h *Harness) extract(p *parsed, withMsgs bool, r *chatRecord, firstUser *string) {
-	t, _ := time.Parse(time.RFC3339, r.Timestamp)
-	if !t.IsZero() && t.After(p.Session.UpdatedAt) {
-		p.Session.UpdatedAt = t
-	}
-	add := func(m model.Message) {
 		if m.Role == model.RoleUser || m.Role == model.RoleAssistant {
 			p.Session.NumMsgs++
 		}
-		if withMsgs {
-			p.Msgs = append(p.Msgs, m)
-		}
+	}
+	p.Session.Title = scanutil.Truncate(firstUser, 80)
+	if withMsgs {
+		p.Msgs = msgs
+	}
+}
+
+func (h *Harness) extract(p *parsed, msgs *[]model.Message, r *chatRecord, firstUser *string) {
+	t, _ := time.Parse(time.RFC3339, r.Timestamp)
+	if !t.IsZero() && t.After(p.Session.UpdatedAt) {
+		p.Session.UpdatedAt = t
 	}
 	text := flattenContent(r.Content)
 	switch r.Type {
@@ -258,16 +252,16 @@ func (h *Harness) extract(p *parsed, withMsgs bool, r *chatRecord, firstUser *st
 		if *firstUser == "" {
 			*firstUser = text
 		}
-		add(model.Message{Role: model.RoleUser, Text: text, Time: t})
+		*msgs = append(*msgs, model.Message{Role: model.RoleUser, Text: text, Time: t})
 	case "gemini":
 		if r.Model != "" {
 			p.Session.Model = r.Model
 		}
 		if strings.TrimSpace(text) != "" {
-			add(model.Message{Role: model.RoleAssistant, Text: text, Time: t})
+			*msgs = append(*msgs, model.Message{Role: model.RoleAssistant, Text: text, Time: t})
 		}
 		for _, tc := range r.ToolCalls {
-			add(model.Message{Role: model.RoleTool, Tool: tc.Name, Text: scanutil.CompactJSON(tc.Args, 400), Time: t})
+			*msgs = append(*msgs, model.Message{Role: model.RoleTool, Tool: tc.Name, Text: scanutil.CompactJSON(tc.Args, 400), Time: t})
 		}
 	}
 }

@@ -1,0 +1,10 @@
+{"timestamp":"2026-08-10T09:15:00.000Z","type":"session_meta","payload":{"session_id":"0198a7e2-3f60-7aaa-8001-abcdef012345","id":"0198a7e2-3f60-7aaa-8001-abcdef012345","timestamp":"2026-08-10T09:15:00.000Z","cwd":"D:\\Projects\\demo","originator":"codex_cli_rs","cli_version":"0.147.0","source":"cli","model_provider":"openai","git":{"branch":"main"}}}
+{"timestamp":"2026-08-10T09:15:01.000Z","type":"event_msg","payload":{"type":"user_message","message":"Add a healthcheck endpoint to the server"}}
+{"timestamp":"2026-08-10T09:15:01.100Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Add a healthcheck endpoint to the server"}]}}
+{"timestamp":"2026-08-10T09:15:02.000Z","type":"turn_context","payload":{"cwd":"D:\\Projects\\demo","approval_policy":"on-request","sandbox_policy":{"mode":"workspace-write"},"model":"gpt-5","summary":"auto"}}
+{"timestamp":"2026-08-10T09:15:05.000Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{\"command\":[\"ls\"]}","call_id":"call_a1"}}
+{"timestamp":"2026-08-10T09:15:06.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"call_a1","output":"server.js\npackage.json"}}
+{"timestamp":"2026-08-10T09:15:09.000Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Added GET /healthz returning 200 ok."}]}}
+{"timestamp":"2026-08-10T09:15:09.500Z","type":"event_msg","payload":{"type":"agent_message","message":"Added GET /healthz returning 200 ok."}}
+this line is deliberately corrupt and must be skipped
+{"timestamp":"2026-08-10T09:15:10.000Z","type":"event_msg","payload":{"type":"token_count"}}
