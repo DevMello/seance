@@ -70,3 +70,55 @@ Run each item and record observed output in VERIFICATION.md:
 ## Shape
 
 TUI-first single binary (Go, bubbletea), with thin CLI subcommands for scripting and verification. No GUI, no service, no daemon. Windows and POSIX both supported; developed and verified on Windows.
+
+---
+
+## v0.2.0 addendum — the harness sweep (2026-08-17)
+
+Operator request: research every remaining harness, add every one that is easy to
+support honestly, and document why the rest are skipped.
+
+### Scope: in (v0.2.0)
+
+Read-only sources, added after a six-agent research sweep (source-verified against
+vendor repos, community parsers in production, or real local data):
+
+1. **VS Code Copilot Chat** — `workspaceStorage/*/chatSessions/*.json`; verified
+   against ~100 real sessions on this machine.
+2. **Cline** — all three generations (VS Code globalStorage tasks, `~/.cline/data`
+   tasks, SDK session manifests).
+3. **Roo Code** and legacy **Kilo Code** — Roo-style task dirs.
+4. **Continue** — `~/.continue/sessions` + index.
+5. **OpenCode (legacy JSON)** and **Goose (legacy JSONL)** — the plain-file
+   generations frozen by each vendor's SQLite migration.
+6. **Qwen Code** — Claude-style JSONL project chats.
+7. **Factory Droid** — typed-event JSONL (format mirrored from SpecStory's parser).
+8. **OpenHands CLI** — event-per-file conversations.
+9. **Kimi Code** — state.json + wire.jsonl.
+10. **gptme** — flat conversation JSONL.
+11. **aider** — the per-repo rolling markdown log, split into sessions at chat
+    headers; root defaults to the current directory since aider has no central store.
+
+### Scope: out (v0.2.0) — skips with reasons
+
+- **Cursor, Windsurf, Antigravity, Crush, Amp, Amazon Q/Kiro CLI, Zed, Warp,
+  OpenClaw, Grok Build, Rovo Dev, Junie, Kiro IDE, Trae, Hermes, Open Interpreter**
+  and the undocumented long tail — each is SQLite-only, encrypted, cloud-only,
+  or has an unverifiable/conflicting schema. Full reasons in README and
+  `.claude/memory/format-notes.md`.
+- New transplant targets (Roo Code write is feasible but its resume-side
+  `ui_messages` semantics are unverified — tracked in pending_tasks).
+
+### Definition of done (v0.2.0)
+
+- [ ] `go build ./...` exits 0; `go vet ./...` clean; `go test ./...` passes,
+      including one fixture store + parser test per new harness.
+- [ ] `seance list` on this machine lists real VS Code Copilot Chat sessions
+      alongside the original five harnesses' sessions.
+- [ ] With `--store` overrides pointed at fixtures, `seance list` shows sessions
+      for all 18 registered harnesses and `seance show` renders each new one.
+- [ ] `seance port <new-source>:<fixture-id> --to claude` writes a valid claude
+      session file (round-trips through seance's claude parser).
+- [ ] Corrupt fixture files (bad JSON, non-session files, SQLite placeholders)
+      are skipped without crashing.
+- [ ] README documents the full support matrix and every skip with its reason.
