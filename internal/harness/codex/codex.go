@@ -186,6 +186,9 @@ func (h *Harness) parseFile(path string, withMsgs bool) (*parsed, error) {
 			p.Session.UpdatedAt = t
 		}
 	}
+	if err := sc.Err(); err != nil {
+		return nil, fmt.Errorf("codex: reading %s (transcript would be truncated): %w", path, err)
+	}
 	if !sawMeta {
 		return nil, nil // legacy or foreign file: skip
 	}

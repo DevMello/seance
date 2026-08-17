@@ -183,6 +183,9 @@ func (h *Harness) parseFile(path string, withMsgs bool) (*parsed, error) {
 			}
 		}
 	}
+	if err := sc.Err(); err != nil {
+		return nil, fmt.Errorf("claude: reading %s (transcript would be truncated): %w", path, err)
+	}
 	if p.Session.NumMsgs == 0 && customTitle == "" {
 		return nil, nil // metadata-only file (e.g. lone queue-operation): skip
 	}

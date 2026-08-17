@@ -212,6 +212,9 @@ func (h *Harness) parseCurrent(path string, withMsgs bool) (*parsed, error) {
 		}
 		records = append(records, r)
 	}
+	if err := sc.Err(); err != nil {
+		return nil, fmt.Errorf("gemini: reading %s (transcript would be truncated): %w", path, err)
+	}
 	if p == nil {
 		return nil, nil
 	}

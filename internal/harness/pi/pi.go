@@ -185,6 +185,9 @@ func (h *Harness) parseFile(path string, withMsgs bool) (*parsed, error) {
 			h.extract(&p, withMsgs, &m, t, &firstUser)
 		}
 	}
+	if err := sc.Err(); err != nil {
+		return nil, fmt.Errorf("pi: reading %s (transcript would be truncated): %w", path, err)
+	}
 	if !sawHeader {
 		return nil, nil
 	}

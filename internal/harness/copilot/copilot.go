@@ -190,6 +190,9 @@ func (h *Harness) parseDir(dir string, withMsgs bool) (*parsed, error) {
 			add(model.Message{Role: model.RoleTool, Tool: d.ToolName, Text: scanutil.CompactJSON(d.Arguments, 400), Time: t})
 		}
 	}
+	if err := sc.Err(); err != nil {
+		return nil, fmt.Errorf("copilot: reading %s (transcript would be truncated): %w", dir, err)
+	}
 	if p.Session.Title == "" {
 		p.Session.Title = scanutil.Truncate(firstUser, 80)
 	}

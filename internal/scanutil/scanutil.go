@@ -14,9 +14,16 @@ import (
 )
 
 // NewScanner returns a line scanner sized for session files, whose single
-// JSON lines can run to several megabytes of tool output.
+// JSON lines can run to several megabytes of tool output. A UTF-8 BOM is
+// stripped so a BOM never hides a file whose first line must be a header.
+// Callers must check sc.Err() after the loop: an oversized line or a read
+// error otherwise truncates a transcript silently.
 func NewScanner(r io.Reader) *bufio.Scanner {
-	sc := bufio.NewScanner(r)
+	br := bufio.NewReader(r)
+	if b, err := br.Peek(3); err == nil && b[0] == 0xEF && b[1] == 0xBB && b[2] == 0xBF {
+		br.Discard(3)
+	}
+	sc := bufio.NewScanner(br)
 	sc.Buffer(make([]byte, 64*1024), 32*1024*1024)
 	return sc
 }
