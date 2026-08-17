@@ -1,10 +1,14 @@
 # CLAUDE.md — seance
 
 seance is a Go TUI + CLI that scans every AI coding agent session store on the
-machine (Claude Code, Codex CLI, pi, Gemini CLI, Copilot CLI), previews
-transcripts, and continues any session in another harness by writing the
-target's **native** session file into its own store — so the target's own
-`--resume` picks it up.
+machine — 18 harnesses: Claude Code, Codex CLI, pi, Gemini CLI, Copilot CLI,
+VS Code Copilot Chat, Cline, Roo Code, Kilo Code (legacy), Continue, OpenCode
+(legacy), Goose (legacy), Qwen Code, Factory Droid, OpenHands, Kimi Code,
+gptme, aider — previews transcripts, and continues any session in another
+harness by writing the target's **native** session file into its own store
+(targets: claude, codex, pi) so the target's own `--resume` picks it up.
+Skipped harnesses (Cursor, Windsurf, Antigravity, ...) are skipped for
+documented reasons — see README and format-notes.md before re-litigating one.
 
 ## Read the memory first
 
@@ -37,10 +41,12 @@ go vet ./...
 Load / ResumeCmd) and, for claude+codex+pi, Target (Write). Everything flows
 through the neutral IR in `internal/model` (Session metadata + flattened
 Message list; tool calls become text, thinking is dropped). `internal/harness`
-is the registry (DefaultSet with env/`--store` overrides, ScanAll, Find by
-`harness:idprefix`). `cmd/seance` is the CLI; `internal/tui` is a bubbletea
-shell over the same registry; `internal/scanutil` (line scanner + folding) and
-`internal/uid` (uuid v4/v7) are shared. Full map: `.claude/memory/source-map.md`.
+is the registry (DefaultSet with env/`--store` overrides and per-GOOS roots,
+ScanAll, Find by `harness:idprefix`). `cmd/seance` is the CLI; `internal/tui`
+is a bubbletea shell over the same registry; `internal/scanutil` (line
+scanner, file-URI paths, folding), `internal/harness/taskdir` (Anthropic-style
+content blocks shared by the Cline family + Factory) and `internal/uid`
+(uuid v4/v7) are shared. Full map: `.claude/memory/source-map.md`.
 
 ## Non-negotiable invariants (details in dev_rules.md)
 
@@ -66,6 +72,9 @@ VERIFICATION.md describes — it caught a shipping-blocker last time.
 
 ## Environment notes (this machine)
 
-`claude`, `gemini`, `copilot` are installed; `codex` and `pi` are **not**
-(empty `~/.codex/sessions` exists). Nested `claude -p` cannot auth from inside
+`claude`, `gemini`, `copilot`, VS Code (with ~100 real Copilot Chat sessions)
+are installed; `codex` and `pi` are **not** (empty `~/.codex/sessions`
+exists), nor are any of the v0.2.0 harnesses' binaries. Antigravity is
+installed but its conversation store is encrypted (verified) — do not retry
+parsing it without new information. Nested `claude -p` cannot auth from inside
 a Claude Code session — use the differential, don't debug auth.

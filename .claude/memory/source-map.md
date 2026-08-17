@@ -23,6 +23,40 @@ internal/harness/gemini/  Scan/Load (read-only). Both generations; $set patches;
                           projects.json reverse map + .project_root fallback for cwd.
 internal/harness/copilot/ Scan/Load (read-only). workspace.yaml hand parser (first-colon
                           split, so drive-letter values survive) + events.jsonl.
+internal/harness/vscode/  Read-only. workspaceStorage/*/chatSessions/*.json; cwd from
+                          workspace.json folder URI; stream-order part walk (text chunks
+                          accumulate, tools flush). Live-verified on this machine.
+internal/harness/cline/   Read-only, MULTI-ROOT (Roots []string): tasks/ (gen1+gen2) +
+                          sessions/ SDK manifests (gen3). taskHistory.json for titles.
+internal/harness/roo/     Read-only. tasks/<uuid>/ with history_item.json metadata;
+                          skips _/. entries. Write target is feasible — see pending.
+internal/harness/kilo/    Read-only, legacy <=4.x only (7.x = SQLite skip). Roo layout
+                          minus history_item.json; titles from first user msg.
+internal/harness/continue/ Package continuedev (dir named after the harness; "continue"
+                          is a Go keyword). sessions/*.json + sessions.json index for
+                          created-at. No timestamps in session files -> mtime.
+internal/harness/opencode/ Read-only, LEGACY generation only (v1.2+ = SQLite skip).
+                          Three-level join: session/ -> message/ -> part/ dirs.
+internal/harness/goose/   Read-only, LEGACY .jsonl only (v1.10+ = SQLite skip).
+                          Line 1 metadata, then role/created/content-block lines.
+internal/harness/qwen/    Read-only. projects/*/chats/*.jsonl (+archive/), claude-style
+                          records with Gemini Content parts; custom_title subtype wins;
+                          user records with any subtype skipped.
+internal/harness/factory/ Read-only. {sessions,projects}/<dashed-cwd>/*.jsonl typed
+                          events; session_start flat AND nested variants; model from
+                          message or .settings.json sidecar. Dedup across buckets.
+internal/harness/openhands/ Read-only. conversations/<hex32>/events/event-*.json;
+                          MessageEvent only; no cwd/model in the stream.
+internal/harness/kimi/    Read-only. sessions/wd_*/<session_id>/state.json +
+                          agents/main/wire.jsonl (context.append_message = transcript;
+                          turn.prompt would double-count).
+internal/harness/gptme/   Read-only. <logs>/<name>/conversation.jsonl + config.toml
+                          workspace key; dir name = id = resume key; hides tmp/test-*.
+internal/harness/aider/   Read-only, root = CWD by default (no central store). Splits
+                          .aider.chat.history.md at chat-started headers; #### = user,
+                          > = tool, bare = assistant.
+internal/harness/taskdir/ Shared: Anthropic-style message arrays + ContentMessages
+                          (string-or-blocks) used by cline/roo/kilo/factory.
 internal/scanutil/        NewScanner (64KB..32MiB buffer, BOM strip; callers MUST check
                           sc.Err()), Truncate/TruncateRaw/CompactJSON, FoldTool (2000-char
                           tool fold).

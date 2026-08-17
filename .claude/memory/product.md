@@ -37,10 +37,20 @@ IN: scan/list/preview 5 harnesses (claude, codex, pi, gemini, copilot); native
 resume launch; transplant into claude/codex/pi; scriptable subcommands
 (`list [--json]`, `show`, `port --to`, `export`).
 OUT (deliberate, see SPEC.md): transplant into gemini/copilot/opencode; other
-sources (OpenCode, Cursor, Cline, Aider, Antigravity); touching harness SQLite;
-modifying sources; legacy pre-rust-v0.33 codex + .zst rollouts; pi forks with
-rebranded dirs; editing/redaction/analytics/search/daemon/sync; batch porting;
-runtime network.
+sources; touching harness SQLite; modifying sources; legacy pre-rust-v0.33
+codex + .zst rollouts; pi forks with rebranded dirs; editing/redaction/
+analytics/search/daemon/sync; batch porting; runtime network.
+
+## Scope v0.2.0 (2026-08-17, operator-directed harness sweep)
+IN: 12 more read-only sources — vscode (Copilot Chat), cline, roo, kilo
+(legacy), continue, opencode (legacy), goose (legacy), qwen, factory,
+openhands, kimi, gptme, aider. 18 sources total.
+OUT with documented reasons (README + format-notes.md): Cursor, Windsurf,
+Antigravity, Crush, Amp, Amazon Q/Kiro, Zed, Warp, OpenClaw, Grok, Rovo,
+Junie, Kiro IDE, Trae, long tail — each SQLite-only, encrypted, cloud-only,
+or unverifiable. No new transplant targets (Roo is the tracked candidate).
+This widens the "browse everything" moat: no competitor lists VS Code Copilot
+Chat, the Cline family, and the CLI long tail in one place.
 
 ## Users / use cases
 1. Quota-hopper: burned the Claude limit mid-task → continue the exact session
@@ -50,6 +60,8 @@ runtime network.
    tool" — one list, one filter, one preview.
 
 ## Status
-v0.1.0 shipped 2026-08-16, gate-verified (VERIFICATION.md). Local-only repo,
-MIT, never published to any registry. Ledger entry: `.builder/ledger.jsonl`
-slug `seance-tui`; full build story in `.builder/runs/2026-08-16.md` (run 2).
+v0.1.0 shipped 2026-08-16, gate-verified (VERIFICATION.md); v0.2.0 harness
+sweep 2026-08-17 (12 new sources, all tested; vscode live-verified).
+Local-only repo, MIT, never published to any registry. Ledger entry:
+`.builder/ledger.jsonl` slug `seance-tui`; build stories in
+`.builder/runs/2026-08-16.md` (run 2) and `2026-08-17.md`.

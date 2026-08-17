@@ -1,5 +1,24 @@
 # Completed
 
+## 2026-08-17 — v0.2.0 harness sweep
+
+- 6-agent research sweep over the remaining harness landscape (40+ tools):
+  landscape enumeration, OpenCode/Crush/Goose, Cursor/Windsurf/Antigravity,
+  Cline-family/Continue, Aider/Qwen/Amp/OpenHands/AmazonQ/Factory/Grok,
+  second wave (Grok/Kimi/OpenClaw/gptme/OpenInterpreter/Rovo/Factory).
+  Findings condensed into format-notes.md.
+- 12 new read-only sources with fixtures + tests: vscode (live-verified against
+  ~100 real local sessions), cline (3 generations), roo, kilo (legacy),
+  continue, opencode (legacy JSON), goose (legacy JSONL), qwen, factory,
+  openhands, kimi, gptme, aider (cwd-scoped, session-split of the rolling log).
+- Shared helpers: taskdir (Anthropic-style content blocks), scanutil.PathFromFileURI.
+- Registry: 18 sources, per-GOOS roots (goose etcetera paths, gptme platformdirs),
+  env overrides (CLINE_DATA_DIR, CONTINUE_GLOBAL_DIR, KIMI_CODE_HOME, ...).
+- Skip decisions documented with reasons (README + format-notes.md): Cursor,
+  Windsurf, Antigravity (locally confirmed encrypted), Crush, Amp, Amazon Q,
+  Zed, Warp, OpenClaw, Grok, Rovo, Junie, Kiro IDE, Trae, long tail.
+- Transplant from new sources verified (roo fixture → claude store).
+
 ## 2026-08-16 — v0.1.0 (commits 0808e54..72ef4c5)
 
 - 5-agent research workflow: source-verified formats for all five harnesses +

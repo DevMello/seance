@@ -1,39 +1,43 @@
-# Current state (2026-08-16)
+# Current state (2026-08-17)
 
-**v0.1.0 shipped.** Verification gate passed on a fresh clone at commit `72ef4c5`
-(see VERIFICATION.md for observed outputs). Working tree clean, 8 commits, local
-only — never pushed, no remote configured.
+**v0.2.0 harness sweep built on top of shipped v0.1.0.** Twelve read-only
+sources added after a six-agent research sweep; support matrix and skip
+rationale documented in README + format-notes.md. v0.1.0's gate passed on a
+fresh clone (VERIFICATION.md); the v0.2.0 gate section records the sweep's
+verification. Local only — never pushed, no remote configured.
 
 ## What works, verified
 
-- Scans 5 harness stores; on the dev machine it finds ~75 real sessions
-  (claude 47, copilot 19, gemini 9; codex store empty, pi not installed).
-- Transplant into claude / codex / pi writes files that satisfy each target's
-  source-verified listing rules; the claude direction was verified live against
-  the real `claude` 2.1.161 binary (native discovery proven via the
-  lookup-before-auth differential — see format-notes.md).
-- TUI walked under a real ConPTY (keystroke driver); CLI break-it battery all
-  legible with correct exit codes.
+- Scans 18 harness stores. On the dev machine `seance list` finds ~120 real
+  sessions (claude 48, vscode 46, copilot 19, gemini 9) — the vscode source is
+  live-verified against ~100 real VS Code Copilot Chat files.
+- New sources (all read-only, each with fixture + parser test): vscode, cline
+  (3 generations), roo, kilo (legacy), continue, opencode (legacy JSON), goose
+  (legacy JSONL), qwen, factory, openhands, kimi, gptme, aider (cwd-scoped).
+- Transplant from new sources works: roo fixture → claude store verified
+  (munged dir + fresh uuid + resume command).
+- Transplant targets unchanged: claude / codex / pi.
 
 ## Environment facts that shaped verification
 
-- This machine has `claude`, `gemini`, `copilot` on PATH; **no `codex`, no `pi`**
-  (`~/.codex/sessions` exists but is empty). Codex/pi transplants are therefore
-  rule-verified + round-tripped, not live-resumed. If either binary appears,
-  running a live resume of a transplanted session is the top verification upgrade.
-- Nested `claude -p` cannot auth (child of a Claude Code session); do not burn
-  time on it — use the differential in format-notes.md instead.
+- This machine has `claude`, `gemini`, `copilot`, VS Code on PATH; **no codex,
+  pi, or any of the new harnesses' binaries**. New-source parsers are
+  source-verified (vendor repos / production community parsers) + fixture
+  round-tripped; vscode additionally live-verified. Antigravity is installed
+  but its conversations are encrypted .pb (verified locally) → skipped.
+- Nested `claude -p` cannot auth; use the lookup-before-auth differential.
 
 ## Last changes
 
-- Review fixes: flags-before-command promotion, `sc.Err()` checks in all five
-  parsers, BOM stripping in the shared scanner.
-- Gate-restart fix: `.gitignore` root-anchoring (`/seance` — a bare `seance`
-  ignored the whole `cmd/seance/` directory).
+- v0.2.0 sweep: 12 new source packages, taskdir shared parser,
+  scanutil.PathFromFileURI, registry wiring with per-GOOS store roots
+  (goose/gptme), README support matrix + skip list, SPEC v0.2.0 addendum.
 
 ## Next priorities (see pending_tasks.md for the full list)
 
-1. Live `codex resume` / `pi --session` verification if those CLIs get installed.
-2. OpenCode as a read source (layout researched, not installed here).
-3. Scan performance: parsers currently read whole files during Scan; fine at ~75
-   sessions, lazy header-scan is the obvious optimization if stores grow.
+1. Roo Code as a transplant target (listing rules verified — fs.watch adopts
+   foreign task dirs; blocked on verifying resume-side ui_messages semantics).
+2. Antigravity CLI + Grok Build readers when a local install exists to verify
+   the conflicting schema reports.
+3. Live codex/pi resume verification if those CLIs get installed.
+4. Scan performance (whole-file parse per Scan; ~120 sessions is still fine).
