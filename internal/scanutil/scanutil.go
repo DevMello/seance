@@ -7,6 +7,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"net/url"
+	"path/filepath"
 	"strings"
 	"unicode/utf8"
 
@@ -58,6 +60,21 @@ func CompactJSON(raw json.RawMessage, n int) string {
 		return Truncate(string(raw), n)
 	}
 	return Truncate(buf.String(), n)
+}
+
+// PathFromFileURI converts a file:// URI (as VS Code-family tools store
+// workspace folders) to a native path. Non-file URIs return "".
+func PathFromFileURI(uri string) string {
+	u, err := url.Parse(uri)
+	if err != nil || u.Scheme != "file" {
+		return ""
+	}
+	p := u.Path
+	// file:///d%3A/x parses to /d:/x; drop the leading slash before a drive.
+	if len(p) >= 3 && p[0] == '/' && p[2] == ':' {
+		p = p[1:]
+	}
+	return filepath.FromSlash(p)
 }
 
 // FoldTool renders a tool message as text for targets that have no native
