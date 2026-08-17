@@ -1,0 +1,31 @@
+{
+  "sessionId": "3f8a2b1c-4d5e-4f60-8a9b-0c1d2e3f4a5b",
+  "title": "Refactor the parser",
+  "workspaceDirectory": "file:///d%3A/Projects/demo",
+  "history": [
+    {
+      "message": { "role": "user", "content": "refactor the parser to use a scanner" },
+      "contextItems": []
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": [ { "type": "text", "text": "I'll switch it to bufio.Scanner." } ],
+        "toolCalls": [
+          { "id": "call_1", "type": "function", "function": { "name": "edit_file", "arguments": "{\"path\":\"parser.go\"}" } }
+        ]
+      },
+      "contextItems": []
+    },
+    {
+      "message": { "role": "tool", "content": "edit applied", "toolCallId": "call_1" },
+      "contextItems": []
+    },
+    {
+      "message": { "role": "assistant", "content": "Done - the parser now streams lines." },
+      "contextItems": []
+    }
+  ],
+  "mode": "agent",
+  "chatModelTitle": "Claude Sonnet"
+}

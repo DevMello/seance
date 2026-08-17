@@ -1,0 +1,4 @@
+[
+  { "role": "user", "content": [ { "type": "text", "text": "<task>\nwrite unit tests for utils\n</task>" } ], "ts": 1755310000000 },
+  { "role": "assistant", "content": [ { "type": "text", "text": "Added table-driven tests for Truncate and Fold." } ], "ts": 1755310060000 }
+]

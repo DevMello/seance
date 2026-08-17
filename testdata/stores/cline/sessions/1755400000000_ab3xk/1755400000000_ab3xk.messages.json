@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "updated_at": "2026-08-16T10:05:00.000Z",
+  "agent": "lead",
+  "sessionId": "1755400000000_ab3xk",
+  "messages": [
+    { "role": "user", "content": "fix the login bug", "ts": 1755338400000 },
+    { "role": "assistant", "content": [ { "type": "text", "text": "Found it - the token expiry check was inverted." } ], "ts": 1755338460000 }
+  ]
+}

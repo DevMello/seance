@@ -1,0 +1,11 @@
+{
+  "id": "019134f2-aaaa-7bbb-8ccc-1234567890ab",
+  "number": 1,
+  "ts": 1755310000000,
+  "task": "write unit tests for utils",
+  "tokensIn": 900,
+  "tokensOut": 300,
+  "totalCost": 0.01,
+  "workspace": "D:\\Projects\\demo",
+  "mode": "code"
+}

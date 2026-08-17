@@ -1,0 +1,16 @@
+[
+  {
+    "sessionId": "3f8a2b1c-4d5e-4f60-8a9b-0c1d2e3f4a5b",
+    "title": "Refactor the parser",
+    "dateCreated": "1764800000000",
+    "workspaceDirectory": "file:///d%3A/Projects/demo",
+    "messageCount": 2
+  },
+  {
+    "sessionId": "9e8d7c6b-5a49-4382-b1a0-f9e8d7c6b5a4",
+    "title": "hello",
+    "dateCreated": "1764700000000",
+    "workspaceDirectory": "/home/pranav/proj",
+    "messageCount": 1
+  }
+]

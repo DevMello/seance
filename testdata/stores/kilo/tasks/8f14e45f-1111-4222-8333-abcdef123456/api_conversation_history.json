@@ -1,0 +1,4 @@
+[
+  { "role": "user", "content": [ { "type": "text", "text": "<task>\nprofile the API\n</task>" } ], "ts": 1755320000000 },
+  { "role": "assistant", "content": [ { "type": "text", "text": "The hot loop is in encode(); memoizing the schema fixes it." } ], "ts": 1755320120000 }
+]

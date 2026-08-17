@@ -1,0 +1,20 @@
+[
+  {
+    "role": "user",
+    "content": [ { "type": "text", "text": "<task>\nadd dark mode\n</task>" } ],
+    "ts": 1755300000000
+  },
+  {
+    "role": "assistant",
+    "content": [
+      { "type": "text", "text": "Adding a theme toggle." },
+      { "type": "tool_use", "id": "t1", "name": "write_to_file", "input": { "path": "theme.css" } }
+    ],
+    "ts": 1755300005000
+  },
+  {
+    "role": "user",
+    "content": [ { "type": "tool_result", "tool_use_id": "t1", "content": [ { "type": "text", "text": "saved" } ] } ],
+    "ts": 1755300006000
+  }
+]
